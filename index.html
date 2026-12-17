@@ -1,66 +1,112 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" data-theme="dark" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Faisal Abbasi — Data &amp; BI Analyst · Database &amp; Full-Stack Django Developer</title>
-  <meta name="description" content="Personal portfolio of Faisal Abbasi, Data & BI Analyst and Full-Stack Django Developer based in Koblenz, Germany." />
+  <title>Faisal Abbasi | Data &amp; BI Analyst &amp; Full-Stack Django Developer</title>
+  <meta name="description" content="Personal portfolio of Faisal Abbasi — 14+ years in IT, 10+ years in databases, BI &amp; analytics, SQL, Python, Power BI, Django, PLASMA &amp; DOTT. Based in Koblenz / Cologne, Germany." />
+
+  <!-- Open Graph / LinkedIn / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://abbasi-faisal.github.io/" />
+  <meta property="og:title" content="Faisal Abbasi - Data &amp; BI Analyst Portfolio" />
+  <meta property="og:description" content="Projects, dashboards, and background across SQL, Python, Power BI, and Django, including PLASMA and DOTT." />
+  <meta property="og:image" content="https://abbasi-faisal.github.io/preview.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Faisal Abbasi - Data &amp; BI Analyst Portfolio" />
+  <meta name="twitter:description" content="Projects, dashboards, and background across SQL, Python, Power BI, and Django, including PLASMA and DOTT." />
+  <meta name="twitter:image" content="https://abbasi-faisal.github.io/preview.jpg" />
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     /* =========================
-       Design Tokens & Themes
+       Design System & Themes
+       Default: Midnight Navy Dark Mode
        ========================= */
     :root {
-      --bg: #F7F9FC;
-      --bg-elevated: #FFFFFF;
-      --bg-subtle: #EFF3F8;
-      --border: #E2E8F0;
-      --border-strong: #CBD5E1;
-      --text: #1E293B;
-      --text-muted: #475569;
-      --text-subtle: #64748B;
-      --primary: #1F3864;
-      --primary-hover: #16294B;
-      --primary-soft: #EBF0F7;
+      --bg: #070D1D;
+      --bg-glow-1: rgba(20, 45, 107, 0.55);
+      --bg-glow-2: rgba(11, 52, 85, 0.45);
+      --surface: rgba(17, 29, 54, 0.72);
+      --surface-solid: #111D36;
+      --surface-elevated: rgba(23, 38, 69, 0.85);
+      --surface-subtle: rgba(15, 25, 48, 0.65);
+      --border: rgba(118, 158, 232, 0.22);
+      --border-hover: rgba(76, 201, 240, 0.50);
+      --border-strong: rgba(118, 158, 232, 0.38);
+
+      --text-heading: #F8FAFC;
+      --text-body: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      --primary-grad: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+      --primary-solid: #2563EB;
+      --primary-hover: #3B82F6;
+      --primary-glow: 0 8px 24px rgba(37, 99, 235, 0.38);
       --primary-contrast: #FFFFFF;
-      --accent: #2F6B6B;
-      --accent-soft: #E6F2F2;
-      --accent-border: #B8D8D8;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.14);
-      --nav-bg: rgba(247, 249, 252, 0.86);
+
+      --cyan: #4CC9F0;
+      --cyan-alt: #5BC0F8;
+      --cyan-soft: rgba(76, 201, 240, 0.12);
+      --cyan-border: rgba(76, 201, 240, 0.35);
+
+      --nav-bg: rgba(7, 13, 29, 0.82);
+      --dot-color: rgba(148, 163, 184, 0.12);
+
+      --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --shadow-hover: 0 14px 36px rgba(14, 165, 233, 0.14), 0 8px 24px rgba(0, 0, 0, 0.36);
+      --shadow-modal: 0 24px 70px rgba(0, 0, 0, 0.65);
+
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
-      --max-w: 1120px;
+      --radius-xl: 20px;
+      --max-w: 1140px;
+
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    html[data-theme="dark"] {
-      --bg: #0B1220;
-      --bg-elevated: #111A2C;
-      --bg-subtle: #18243C;
-      --border: #24324B;
-      --border-strong: #334565;
-      --text: #E2E8F0;
-      --text-muted: #A9B7CC;
-      --text-subtle: #7E91AD;
-      --primary: #8EB2EB;
-      --primary-hover: #ACC7F2;
-      --primary-soft: rgba(142, 178, 235, 0.12);
-      --primary-contrast: #0B1220;
-      --accent: #66B2B2;
-      --accent-soft: rgba(102, 178, 178, 0.14);
-      --accent-border: rgba(102, 178, 178, 0.35);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
-      --nav-bg: rgba(11, 18, 32, 0.85);
+    html[data-theme="light"] {
+      --bg: #F4F7FB;
+      --bg-glow-1: rgba(37, 99, 235, 0.08);
+      --bg-glow-2: rgba(14, 165, 233, 0.07);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #FFFFFF;
+      --surface-elevated: #FFFFFF;
+      --surface-subtle: #EDF2F8;
+      --border: #D8E2EE;
+      --border-hover: #2563EB;
+      --border-strong: #B9C8DC;
+
+      --text-heading: #0B152B;
+      --text-body: #334155;
+      --text-muted: #52637A;
+
+      --primary-grad: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+      --primary-solid: #1D4ED8;
+      --primary-hover: #1E40AF;
+      --primary-glow: 0 6px 18px rgba(29, 78, 216, 0.22);
+      --primary-contrast: #FFFFFF;
+
+      --cyan: #0284C7;
+      --cyan-alt: #0369A1;
+      --cyan-soft: rgba(2, 132, 199, 0.09);
+      --cyan-border: rgba(2, 132, 199, 0.28);
+
+      --nav-bg: rgba(244, 247, 251, 0.88);
+      --dot-color: rgba(15, 23, 42, 0.06);
+
+      --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-hover: 0 12px 28px rgba(29, 78, 216, 0.10);
+      --shadow-modal: 0 24px 60px rgba(15, 23, 42, 0.20);
     }
 
     /* =========================
@@ -81,13 +127,18 @@
     body {
       margin: 0;
       background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background-image:
+        radial-gradient(ellipse 65% 50% at 88% 4%, var(--bg-glow-1), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 15% 22%, var(--bg-glow-2), transparent 65%);
+      background-attachment: fixed;
+      color: var(--text-body);
+      line-height: 1.62;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    img, svg {
-      display: block;
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--text-heading);
     }
 
     a {
@@ -100,8 +151,12 @@
       cursor: pointer;
     }
 
+    svg {
+      display: block;
+    }
+
     :focus-visible {
-      outline: 2px solid var(--primary);
+      outline: 2px solid var(--cyan);
       outline-offset: 2px;
       border-radius: 6px;
     }
@@ -136,15 +191,34 @@
     }
 
     /* =========================
-       Sticky Navigation
+       Glass Surface Utility
+       ========================= */
+    .glass-card {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, background-color 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    /* =========================
+       Sticky Glass Navbar
        ========================= */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
       background-color: var(--nav-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
       transition: background-color 0.25s ease, border-color 0.25s ease;
     }
@@ -153,46 +227,42 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
+      height: 70px;
       gap: 1rem;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.7rem;
+      font-family: var(--font-display);
       font-weight: 700;
       font-size: 0.98rem;
       letter-spacing: -0.015em;
-      color: var(--text);
+      color: var(--text-heading);
       white-space: nowrap;
     }
 
     .brand-monogram {
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 999px;
-      background: linear-gradient(135deg, #1F3864 0%, #2B4C85 100%);
+      background: linear-gradient(135deg, #2563EB 0%, #4CC9F0 100%);
       color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.03em;
       flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(31, 56, 100, 0.22);
-    }
-
-    html[data-theme="dark"] .brand-monogram {
-      background: linear-gradient(135deg, #2B4C85 0%, #1F3864 100%);
-      border: 1px solid rgba(142, 178, 235, 0.3);
+      box-shadow: 0 0 18px rgba(76, 201, 240, 0.28);
     }
 
     .nav-links {
       display: none;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.2rem;
     }
 
     @media (min-width: 960px) {
@@ -205,19 +275,19 @@
       font-size: 0.875rem;
       font-weight: 500;
       color: var(--text-muted);
-      padding: 0.45rem 0.7rem;
+      padding: 0.45rem 0.72rem;
       border-radius: var(--radius-sm);
-      transition: color 0.15s ease, background-color 0.15s ease;
+      transition: color 0.16s ease, background-color 0.16s ease;
     }
 
     .nav-link:hover {
-      color: var(--text);
-      background-color: var(--bg-subtle);
+      color: var(--text-heading);
+      background-color: var(--cyan-soft);
     }
 
     .nav-link.active {
-      color: var(--primary);
-      background-color: var(--primary-soft);
+      color: var(--cyan);
+      background-color: var(--cyan-soft);
       font-weight: 600;
     }
 
@@ -232,33 +302,33 @@
       height: 38px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
-      color: var(--text-muted);
+      background: var(--surface);
+      color: var(--text-body);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
     .icon-btn:hover {
-      color: var(--text);
-      border-color: var(--border-strong);
-      background-color: var(--bg-subtle);
+      color: var(--cyan);
+      border-color: var(--border-hover);
+      background: var(--surface-elevated);
     }
 
     .btn-print {
       display: none;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.42rem;
       height: 38px;
       padding: 0 0.85rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
-      color: var(--text);
-      font-size: 0.85rem;
+      background: var(--surface);
+      color: var(--text-heading);
+      font-size: 0.84rem;
       font-weight: 500;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
     @media (min-width: 640px) {
@@ -268,8 +338,8 @@
     }
 
     .btn-print:hover {
-      border-color: var(--border-strong);
-      background-color: var(--bg-subtle);
+      border-color: var(--border-hover);
+      color: var(--cyan);
     }
 
     .hamburger-btn {
@@ -286,7 +356,7 @@
     .mobile-drawer {
       display: none;
       border-top: 1px solid var(--border);
-      background-color: var(--bg-elevated);
+      background-color: var(--surface-solid);
       padding: 0.75rem 1.25rem 1.25rem;
     }
 
@@ -309,8 +379,6 @@
       margin-top: 0.75rem;
       padding-top: 0.75rem;
       border-top: 1px solid var(--border);
-      display: flex;
-      gap: 0.5rem;
     }
 
     .mobile-drawer-actions .btn-print {
@@ -333,74 +401,69 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
-      padding: 0.68rem 1.15rem;
+      padding: 0.68rem 1.2rem;
       border-radius: var(--radius-sm);
       font-size: 0.9rem;
       font-weight: 600;
       border: 1px solid transparent;
-      transition: all 0.16s ease;
+      transition: all 0.18s ease;
       white-space: nowrap;
     }
 
     .btn-primary {
-      background-color: var(--primary);
+      background: var(--primary-grad);
       color: var(--primary-contrast);
-      box-shadow: 0 2px 6px rgba(31, 56, 100, 0.18);
+      box-shadow: var(--primary-glow);
     }
 
     .btn-primary:hover {
-      background-color: var(--primary-hover);
       transform: translateY(-1px);
+      filter: brightness(1.06);
     }
 
     .btn-secondary {
-      background-color: var(--bg-elevated);
-      color: var(--text);
+      background: var(--surface);
+      color: var(--text-heading);
       border-color: var(--border);
+      backdrop-filter: blur(8px);
     }
 
     .btn-secondary:hover {
-      border-color: var(--border-strong);
-      background-color: var(--bg-subtle);
+      border-color: var(--border-hover);
+      color: var(--cyan);
       transform: translateY(-1px);
     }
 
-    .btn-chip {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      padding: 0.62rem 1rem;
-      font-size: 0.86rem;
+    .btn-cyan-outline {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: var(--cyan-border);
     }
 
-    .btn-chip:hover {
+    .btn-cyan-outline:hover {
+      border-color: var(--cyan);
       transform: translateY(-1px);
-      filter: brightness(0.97);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background-color: var(--accent);
-      flex-shrink: 0;
     }
 
     /* =========================
        Hero Section
        ========================= */
     .hero {
-      padding: 3.5rem 0 3rem;
+      position: relative;
+      padding: 3.25rem 0 3.25rem;
       border-bottom: 1px solid var(--border);
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(31, 56, 100, 0.06), transparent),
-        var(--bg);
+      overflow: hidden;
     }
 
-    html[data-theme="dark"] .hero {
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(142, 178, 235, 0.08), transparent),
-        var(--bg);
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
     }
 
     @media (min-width: 768px) {
@@ -409,109 +472,332 @@
       }
     }
 
-    .hero-top {
-      display: flex;
-      flex-direction: column;
-      gap: 1.75rem;
-      align-items: flex-start;
+    .hero-inner {
+      position: relative;
+      z-index: 1;
     }
 
-    @media (min-width: 768px) {
-      .hero-top {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (min-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
         gap: 3rem;
       }
     }
 
-    .hero-content {
-      max-width: 700px;
+    .hero-badges-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
     }
 
-    .status-pill {
+    .portfolio-pill {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      padding: 0.36rem 0.85rem;
+      padding: 0.34rem 0.9rem;
       border-radius: 999px;
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
+      background: var(--primary-grad);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      box-shadow: var(--primary-glow);
+    }
+
+    .status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      flex-shrink: 0;
     }
 
     .hero h1 {
       margin: 0;
-      font-size: clamp(2.2rem, 5vw, 3.25rem);
-      line-height: 1.1;
+      font-size: clamp(2.5rem, 5.2vw, 4.05rem);
+      line-height: 1.05;
       letter-spacing: -0.03em;
       font-weight: 800;
-      color: var(--text);
+      text-transform: uppercase;
+      color: var(--text-heading);
     }
 
     .hero-subtitle {
-      margin: 0.65rem 0 0;
-      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      margin: 0.7rem 0 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
       font-weight: 600;
-      color: var(--primary);
+      color: var(--cyan);
       letter-spacing: -0.01em;
     }
 
+    .url-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 1rem;
+      padding: 0.34rem 0.82rem;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-heading);
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .url-badge:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
     .hero-bio {
-      margin: 1.1rem 0 0;
-      font-size: 1.02rem;
+      margin: 1.15rem 0 0;
+      font-size: 1rem;
       line-height: 1.68;
-      color: var(--text-muted);
-      max-width: 64ch;
+      color: var(--text-body);
+      max-width: 60ch;
     }
 
     .hero-actions {
-      margin-top: 1.75rem;
+      margin-top: 1.65rem;
       display: flex;
       flex-wrap: wrap;
       gap: 0.65rem;
       align-items: center;
     }
 
-    .hero-avatar-wrap {
-      flex-shrink: 0;
-      display: none;
+    .hero-chip-row {
+      margin-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
     }
 
-    @media (min-width: 768px) {
-      .hero-avatar-wrap {
-        display: block;
-      }
-    }
-
-    .hero-avatar {
-      width: 152px;
-      height: 152px;
+    .hero-chip {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-body);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.68rem;
       border-radius: 999px;
-      background: linear-gradient(145deg, #1F3864 0%, #2A4B84 55%, #16294B 100%);
-      color: #FFFFFF;
+    }
+
+    /* Right Column: Pure CSS/SVG Analytics Showcase */
+    .showcase-wrap {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 3.1rem;
-      font-weight: 700;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .showcase-bg-panel {
+      position: absolute;
+      border-radius: var(--radius-md);
+      background: rgba(17, 29, 54, 0.42);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+    }
+
+    html[data-theme="light"] .showcase-bg-panel {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .showcase-bg-left {
+      width: 170px;
+      height: 112px;
+      top: 0;
+      left: 0;
+      padding: 0.65rem;
+    }
+
+    .showcase-bg-right {
+      width: 185px;
+      height: 118px;
+      bottom: 4px;
+      right: 0;
+      padding: 0.65rem;
+    }
+
+    .laptop-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(160deg, rgba(19, 32, 60, 0.92) 0%, rgba(11, 20, 38, 0.96) 100%);
+      border: 1px solid rgba(118, 158, 232, 0.34);
+      border-radius: 18px;
+      padding: 0.85rem;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.48), 0 0 40px rgba(37, 99, 235, 0.14);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    html[data-theme="light"] .laptop-card {
+      background: linear-gradient(160deg, #FFFFFF 0%, #F1F5FB 100%);
+      border-color: #CBD5E1;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+    }
+
+    .laptop-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.54), 0 0 48px rgba(76, 201, 240, 0.18);
+    }
+
+    html[data-theme="light"] .laptop-card:hover {
+      box-shadow: 0 24px 50px rgba(29, 78, 216, 0.14);
+    }
+
+    .laptop-chrome {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 0.7rem;
+      padding: 0 0.25rem;
+    }
+
+    .chrome-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.35);
+    }
+
+    .laptop-screen {
+      background: rgba(8, 15, 31, 0.88);
+      border: 1px solid rgba(118, 158, 232, 0.18);
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem 1.25rem;
+      text-align: center;
+    }
+
+    html[data-theme="light"] .laptop-screen {
+      background: #FFFFFF;
+      border-color: #E2E8F0;
+    }
+
+    .screen-avatar {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 0.85rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #1D4ED8 0%, #4CC9F0 100%);
+      padding: 3px;
+      box-shadow: 0 0 26px rgba(76, 201, 240, 0.32);
+    }
+
+    .screen-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: #0B152B;
+      color: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 800;
       letter-spacing: 0.04em;
-      box-shadow: 0 18px 40px rgba(31, 56, 100, 0.22);
-      border: 4px solid var(--bg-elevated);
-      user-select: none;
     }
 
-    html[data-theme="dark"] .hero-avatar {
-      background: linear-gradient(145deg, #2B4C85 0%, #1F3864 60%, #111F3A 100%);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      border-color: #24324B;
+    .screen-name {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text-heading);
     }
 
+    .screen-role {
+      margin: 0.25rem 0 0.7rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .screen-org-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 1.05rem;
+    }
+
+    .screen-mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .mini-stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.6rem 0.5rem;
+    }
+
+    .mini-stat-val {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .mini-stat-lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 0.1rem;
+    }
+
+    .screen-spark-wrap {
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    .laptop-base {
+      width: 108%;
+      margin-left: -4%;
+      height: 10px;
+      margin-top: 0.5rem;
+      border-radius: 0 0 12px 12px;
+      background: linear-gradient(180deg, rgba(148, 163, 184, 0.38) 0%, rgba(30, 41, 59, 0.55) 100%);
+      opacity: 0.65;
+    }
+
+    /* 4-Card Highlight Strip */
     .highlights-strip {
-      margin-top: 2.75rem;
+      margin-top: 3rem;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.85rem;
@@ -525,23 +811,19 @@
     }
 
     .highlight-card {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1rem 1.15rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.15rem 1.25rem;
     }
 
     .highlight-value {
       font-family: var(--font-mono);
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--text-heading);
       letter-spacing: -0.02em;
     }
 
     .highlight-label {
-      margin-top: 0.2rem;
+      margin-top: 0.25rem;
       font-size: 0.82rem;
       color: var(--text-muted);
       font-weight: 500;
@@ -551,7 +833,7 @@
        Sections Common
        ========================= */
     .section {
-      padding: 4rem 0;
+      padding: 4.25rem 0;
       border-bottom: 1px solid var(--border);
     }
 
@@ -561,31 +843,29 @@
 
     .section-eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--accent);
+      letter-spacing: 0.1em;
+      color: var(--cyan);
       margin-bottom: 0.45rem;
       display: block;
     }
 
     .section-title {
       margin: 0;
-      font-size: clamp(1.55rem, 3vw, 2rem);
-      font-weight: 700;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 800;
       letter-spacing: -0.025em;
-      color: var(--text);
     }
 
     .section-desc {
-      margin: 0.5rem 0 0;
+      margin: 0.55rem 0 0;
       font-size: 0.98rem;
       color: var(--text-muted);
       max-width: 62ch;
     }
 
-    /* Scroll reveal */
     .reveal {
       opacity: 0;
       transform: translateY(16px);
@@ -624,37 +904,26 @@
     }
 
     .cap-card {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
       padding: 1.5rem;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-    }
-
-    .cap-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
     }
 
     .cap-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: var(--radius-sm);
-      background-color: var(--primary-soft);
-      color: var(--primary);
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
     }
 
     .cap-card h3 {
       margin: 0 0 0.55rem;
       font-size: 1.08rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
     }
 
     .cap-card p {
@@ -676,47 +945,43 @@
 
     @media (min-width: 768px) {
       .timeline {
-        padding-left: 1.75rem;
+        padding-left: 2rem;
       }
       .timeline::before {
         content: "";
         position: absolute;
-        left: 6px;
-        top: 8px;
-        bottom: 8px;
+        left: 7px;
+        top: 10px;
+        bottom: 10px;
         width: 2px;
-        background-color: var(--border);
+        background: linear-gradient(180deg, #4CC9F0 0%, #2563EB 55%, rgba(118, 158, 232, 0.2) 100%);
       }
     }
 
     .role-card {
       position: relative;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.5rem 1.6rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.6rem 1.7rem;
     }
 
     @media (min-width: 768px) {
       .role-card::before {
         content: "";
         position: absolute;
-        left: -1.75rem;
-        top: 1.75rem;
-        width: 14px;
-        height: 14px;
+        left: -2rem;
+        top: 1.85rem;
+        width: 16px;
+        height: 16px;
         border-radius: 999px;
-        background-color: var(--bg-elevated);
-        border: 3px solid var(--primary);
-        transform: translateX(0px);
+        background: var(--bg);
+        border: 3px solid var(--cyan);
+        box-shadow: 0 0 12px rgba(76, 201, 240, 0.55);
       }
     }
 
     .role-header {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.6rem;
       margin-bottom: 1rem;
     }
 
@@ -731,17 +996,15 @@
 
     .role-title {
       margin: 0;
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--text);
     }
 
     .role-org {
-      margin: 0.2rem 0 0;
+      margin: 0.25rem 0 0;
       font-size: 0.92rem;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--cyan-alt);
     }
 
     .role-meta {
@@ -754,20 +1017,21 @@
 
     .date-badge {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: var(--primary);
-      background-color: var(--primary-soft);
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
       padding: 0.28rem 0.65rem;
       border-radius: 6px;
       white-space: nowrap;
     }
 
     .sector-tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      color: var(--text-subtle);
-      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
       padding: 0.24rem 0.6rem;
       border-radius: 999px;
@@ -781,11 +1045,11 @@
       flex-direction: column;
       gap: 0.45rem;
       font-size: 0.93rem;
-      color: var(--text-muted);
+      color: var(--text-body);
     }
 
     .role-bullets li::marker {
-      color: var(--primary);
+      color: var(--cyan);
     }
 
     /* =========================
@@ -801,32 +1065,33 @@
     .filter-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.48rem 0.9rem;
+      gap: 0.42rem;
+      padding: 0.5rem 0.95rem;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
+      background: var(--surface);
       color: var(--text-muted);
       font-size: 0.84rem;
       font-weight: 500;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
     .filter-btn:hover {
-      border-color: var(--border-strong);
-      color: var(--text);
+      border-color: var(--border-hover);
+      color: var(--text-heading);
     }
 
     .filter-btn.active {
-      background-color: var(--primary);
-      color: var(--primary-contrast);
-      border-color: var(--primary);
+      background: var(--primary-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: var(--primary-glow);
     }
 
     .filter-count {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      opacity: 0.82;
+      opacity: 0.85;
     }
 
     .projects-grid {
@@ -848,20 +1113,9 @@
     }
 
     .project-card {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
       padding: 1.35rem;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-    }
-
-    .project-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
     }
 
     .project-top {
@@ -874,12 +1128,12 @@
 
     .project-cat {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 600;
-      color: var(--accent);
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      padding: 0.18rem 0.55rem;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      padding: 0.2rem 0.55rem;
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -888,31 +1142,28 @@
     .project-year {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--text-subtle);
-      text-align: right;
+      color: var(--text-muted);
     }
 
     .project-title {
       margin: 0;
-      font-size: 1.04rem;
+      font-size: 1.05rem;
       font-weight: 700;
       line-height: 1.35;
-      letter-spacing: -0.015em;
-      color: var(--text);
     }
 
     .project-org {
-      margin: 0.22rem 0 0;
+      margin: 0.25rem 0 0;
       font-size: 0.8rem;
       font-weight: 500;
-      color: var(--text-subtle);
+      color: var(--text-muted);
     }
 
     .project-summary {
       margin: 0.7rem 0 1rem;
       font-size: 0.89rem;
       line-height: 1.56;
-      color: var(--text-muted);
+      color: var(--text-body);
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -929,9 +1180,9 @@
 
     .tech-tag {
       font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--text-muted);
-      background-color: var(--bg-subtle);
+      font-size: 0.7rem;
+      color: var(--text-body);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
       padding: 0.2rem 0.5rem;
       border-radius: 6px;
@@ -951,7 +1202,7 @@
       background: none;
       border: none;
       padding: 0;
-      color: var(--primary);
+      color: var(--cyan);
       font-size: 0.85rem;
       font-weight: 600;
       display: inline-flex;
@@ -967,51 +1218,48 @@
     .ext-link {
       font-size: 0.8rem;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--text-heading);
       display: inline-flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.22rem;
     }
 
     .ext-link:hover {
-      text-decoration: underline;
+      color: var(--cyan);
     }
 
     /* =========================
-       Research & Policy Studies
+       Research & Working Papers
        ========================= */
     .research-list {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.8rem;
     }
 
     .research-item {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.05rem 1.25rem;
+      padding: 1.1rem 1.35rem;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      box-shadow: var(--shadow-sm);
+      gap: 0.5rem;
     }
 
     @media (min-width: 768px) {
       .research-item {
         flex-direction: row;
         align-items: center;
-        gap: 1.15rem;
+        gap: 1.2rem;
       }
     }
 
     .research-pill {
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      color: var(--primary);
-      background-color: var(--primary-soft);
-      padding: 0.28rem 0.7rem;
+      color: var(--cyan);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      padding: 0.28rem 0.72rem;
       border-radius: 6px;
       white-space: nowrap;
       align-self: flex-start;
@@ -1021,11 +1269,11 @@
     .research-title {
       font-size: 0.96rem;
       font-weight: 600;
-      color: var(--text);
+      color: var(--text-heading);
     }
 
     /* =========================
-       Skills Section
+       Technical Skills
        ========================= */
     .skills-toolbar {
       display: flex;
@@ -1045,39 +1293,40 @@
     .search-wrap {
       position: relative;
       width: 100%;
-      max-width: 380px;
+      max-width: 420px;
     }
 
     .search-wrap svg {
       position: absolute;
-      left: 0.85rem;
+      left: 0.9rem;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--text-subtle);
+      color: var(--text-muted);
       pointer-events: none;
     }
 
     .skill-search {
       width: 100%;
-      height: 42px;
-      padding: 0 2.2rem 0 2.45rem;
+      height: 44px;
+      padding: 0 2.3rem 0 2.55rem;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background-color: var(--bg-elevated);
-      color: var(--text);
+      background: var(--surface);
+      color: var(--text-heading);
       font-size: 0.9rem;
       font-family: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .skill-search::placeholder {
-      color: var(--text-subtle);
+      color: var(--text-muted);
     }
 
     .skill-search:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px var(--primary-soft);
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-soft);
     }
 
     .clear-search {
@@ -1089,12 +1338,12 @@
       height: 24px;
       border-radius: 999px;
       border: none;
-      background-color: var(--bg-subtle);
-      color: var(--text-muted);
+      background: var(--surface-subtle);
+      color: var(--text-heading);
       display: none;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
     }
 
     .clear-search.visible {
@@ -1104,7 +1353,7 @@
     .match-status {
       font-family: var(--font-mono);
       font-size: 0.78rem;
-      color: var(--text-subtle);
+      color: var(--cyan);
     }
 
     .skills-grid {
@@ -1126,18 +1375,13 @@
     }
 
     .skill-group {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
       padding: 1.35rem;
-      box-shadow: var(--shadow-sm);
     }
 
     .skill-group h3 {
-      margin: 0 0 0.85rem;
+      margin: 0 0 0.9rem;
       font-size: 0.96rem;
       font-weight: 700;
-      color: var(--text);
       padding-bottom: 0.55rem;
       border-bottom: 1px solid var(--border);
     }
@@ -1149,25 +1393,26 @@
     }
 
     .skill-pill {
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       font-weight: 500;
-      color: var(--text-muted);
-      background-color: var(--bg-subtle);
+      color: var(--text-body);
+      background: var(--surface-subtle);
       border: 1px solid var(--border);
       padding: 0.28rem 0.62rem;
       border-radius: 6px;
-      transition: all 0.15s ease;
+      transition: all 0.16s ease;
     }
 
     .skill-pill.match {
-      background-color: var(--primary);
-      color: var(--primary-contrast);
-      border-color: var(--primary);
+      background: var(--primary-grad);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 0 12px rgba(76, 201, 240, 0.35);
       font-weight: 600;
     }
 
     .skill-pill.dim {
-      opacity: 0.28;
+      opacity: 0.26;
     }
 
     /* =========================
@@ -1187,11 +1432,7 @@
     }
 
     .edu-card {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.4rem 1.5rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.45rem 1.55rem;
     }
 
     .edu-top {
@@ -1200,43 +1441,37 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 0.5rem;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
     }
 
     .edu-degree {
       margin: 0;
-      font-size: 1.04rem;
+      font-size: 1.05rem;
       font-weight: 700;
-      color: var(--text);
     }
 
     .edu-school {
       margin: 0.15rem 0 0.7rem;
       font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--primary);
+      font-weight: 600;
+      color: var(--cyan);
     }
 
     .edu-focus {
       margin: 0;
       font-size: 0.89rem;
-      color: var(--text-muted);
+      color: var(--text-body);
       line-height: 1.6;
     }
 
     .cred-card {
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 1.35rem 1.4rem;
-      box-shadow: var(--shadow-sm);
+      padding: 1.35rem 1.45rem;
     }
 
     .cred-card h3 {
       margin: 0 0 0.85rem;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      color: var(--text);
     }
 
     .cred-list {
@@ -1244,9 +1479,13 @@
       padding-left: 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.36rem;
       font-size: 0.88rem;
-      color: var(--text-muted);
+      color: var(--text-body);
+    }
+
+    .cred-list li::marker {
+      color: var(--cyan);
     }
 
     .lang-list {
@@ -1261,7 +1500,7 @@
       justify-content: space-between;
       gap: 0.5rem;
       font-size: 0.9rem;
-      color: var(--text);
+      color: var(--text-heading);
       padding-bottom: 0.5rem;
       border-bottom: 1px solid var(--border);
     }
@@ -1273,33 +1512,35 @@
 
     .cefr-pill {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
-      padding: 0.2rem 0.6rem;
+      padding: 0.2rem 0.62rem;
       border-radius: 999px;
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
     }
 
     /* =========================
        Contact Band & Footer
        ========================= */
     .contact-section {
-      padding: 4rem 0 3.5rem;
+      padding: 4.25rem 0 3.25rem;
     }
 
     .contact-band {
-      background: linear-gradient(135deg, #1F3864 0%, #16294B 100%);
-      color: #FFFFFF;
-      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(25, 53, 114, 0.88) 0%, rgba(12, 24, 52, 0.92) 100%);
+      border: 1px solid rgba(76, 201, 240, 0.32);
+      border-radius: var(--radius-xl);
       padding: 2.5rem 2rem;
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
     }
 
-    html[data-theme="dark"] .contact-band {
-      background: linear-gradient(135deg, #192B4D 0%, #101C34 100%);
-      border: 1px solid #2A3F63;
+    html[data-theme="light"] .contact-band {
+      background: linear-gradient(135deg, #0F2557 0%, #1D4ED8 100%);
+      border-color: transparent;
+      box-shadow: 0 18px 40px rgba(29, 78, 216, 0.20);
     }
 
     @media (min-width: 768px) {
@@ -1310,45 +1551,46 @@
 
     .contact-band h2 {
       margin: 0;
-      font-size: clamp(1.6rem, 3vw, 2.15rem);
-      font-weight: 700;
-      letter-spacing: -0.025em;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: #FFFFFF;
     }
 
     .contact-band p {
       margin: 0.75rem 0 0;
       font-size: 1rem;
       line-height: 1.65;
-      color: rgba(255, 255, 255, 0.85);
-      max-width: 60ch;
+      color: rgba(226, 232, 240, 0.9);
+      max-width: 62ch;
     }
 
     .contact-actions {
       margin-top: 1.75rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.7rem;
+      gap: 0.65rem;
     }
 
     .btn-white {
-      background-color: #FFFFFF;
-      color: #1F3864;
+      background: #FFFFFF;
+      color: #0F2557;
       border-color: #FFFFFF;
     }
 
     .btn-white:hover {
-      background-color: #F1F5F9;
+      background: #F1F5F9;
       transform: translateY(-1px);
     }
 
     .btn-glass {
-      background-color: rgba(255, 255, 255, 0.11);
+      background: rgba(255, 255, 255, 0.1);
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.24);
     }
 
     .btn-glass:hover {
-      background-color: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(76, 201, 240, 0.6);
       transform: translateY(-1px);
     }
 
@@ -1356,7 +1598,7 @@
       border-top: 1px solid var(--border);
       padding: 1.5rem 0 2.25rem;
       font-size: 0.85rem;
-      color: var(--text-subtle);
+      color: var(--text-muted);
     }
 
     .footer-inner {
@@ -1374,7 +1616,7 @@
     }
 
     .back-top {
-      color: var(--primary);
+      color: var(--cyan);
       font-weight: 600;
     }
 
@@ -1383,14 +1625,14 @@
     }
 
     /* =========================
-       Modal Dialog
+       Accessible Modal Dialog
        ========================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background-color: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(4px);
+      background: rgba(3, 8, 20, 0.74);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1403,27 +1645,21 @@
 
     .modal {
       width: 100%;
-      max-width: 640px;
+      max-width: 650px;
       max-height: 88vh;
       overflow-y: auto;
-      background-color: var(--bg-elevated);
-      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      border: 1px solid var(--border-hover);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg);
-      padding: 1.75rem;
+      box-shadow: var(--shadow-modal);
+      padding: 1.85rem;
       position: relative;
       animation: modalIn 0.18s ease-out;
     }
 
     @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .modal-close {
@@ -1434,8 +1670,8 @@
       height: 34px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background-color: var(--bg-subtle);
-      color: var(--text);
+      background: var(--surface-subtle);
+      color: var(--text-heading);
       font-size: 1.15rem;
       display: inline-flex;
       align-items: center;
@@ -1443,16 +1679,17 @@
     }
 
     .modal-close:hover {
-      border-color: var(--border-strong);
+      border-color: var(--cyan);
+      color: var(--cyan);
     }
 
     .modal-eyebrow {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--cyan);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       margin-bottom: 0.45rem;
     }
 
@@ -1460,50 +1697,48 @@
       margin: 0;
       padding-right: 2.25rem;
       font-size: 1.38rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
+      font-weight: 800;
     }
 
     .modal-meta {
       margin: 0.4rem 0 1.15rem;
       font-size: 0.88rem;
-      color: var(--text-subtle);
+      color: var(--text-muted);
       font-weight: 500;
     }
 
     .modal-section-label {
-      margin: 1.15rem 0 0.45rem;
+      margin: 1.2rem 0 0.45rem;
       font-family: var(--font-mono);
       font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--text-subtle);
+      color: var(--text-muted);
     }
 
     .modal-body {
       margin: 0;
       font-size: 0.95rem;
       line-height: 1.65;
-      color: var(--text-muted);
+      color: var(--text-body);
     }
 
     .modal-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
+      gap: 0.42rem;
       margin-top: 0.35rem;
     }
 
     .segment-chip {
       font-size: 0.78rem;
       font-weight: 500;
-      padding: 0.25rem 0.65rem;
+      padding: 0.26rem 0.68rem;
       border-radius: 999px;
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
     }
 
     .modal-actions {
@@ -1516,20 +1751,21 @@
     }
 
     /* =========================
-       Toast Notification
+       Cyan Toast Notification
        ========================= */
     .toast {
       position: fixed;
       bottom: 1.5rem;
       left: 50%;
       transform: translateX(-50%) translateY(20px);
-      background-color: #1E293B;
-      color: #FFFFFF;
-      padding: 0.7rem 1.15rem;
+      background: #0F2557;
+      color: #F8FAFC;
+      border: 1px solid rgba(76, 201, 240, 0.5);
+      padding: 0.7rem 1.25rem;
       border-radius: 999px;
       font-size: 0.86rem;
-      font-weight: 500;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 18px rgba(76, 201, 240, 0.22);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1542,26 +1778,34 @@
     }
 
     /* =========================
-       Print Styles
+       Clean Print Stylesheet
        ========================= */
     @media print {
-      :root {
+      :root, html[data-theme="dark"], html[data-theme="light"] {
         --bg: #FFFFFF;
-        --bg-elevated: #FFFFFF;
-        --bg-subtle: #F8FAFC;
-        --text: #0F172A;
-        --text-muted: #334155;
-        --text-subtle: #475569;
+        --surface: #FFFFFF;
+        --surface-solid: #FFFFFF;
+        --surface-subtle: #F8FAFC;
+        --text-heading: #0F172A;
+        --text-body: #334155;
+        --text-muted: #475569;
         --border: #CBD5E1;
+        --cyan: #1D4ED8;
+        --cyan-alt: #1D4ED8;
+        --cyan-soft: #EFF6FF;
+        --cyan-border: #BFDBFE;
       }
 
       body {
         background: #FFFFFF !important;
+        background-image: none !important;
         color: #0F172A !important;
-        font-size: 10.5pt;
+        font-size: 10pt;
       }
 
+      .hero::before,
       .navbar,
+      .showcase-wrap,
       .filter-bar,
       .skills-toolbar,
       .project-footer,
@@ -1575,7 +1819,10 @@
 
       .hero {
         padding: 0 0 1.25rem !important;
-        background: none !important;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr !important;
       }
 
       .section {
@@ -1587,36 +1834,30 @@
         transform: none !important;
       }
 
-      .projects-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 0.75rem !important;
-      }
-
-      .cap-card,
-      .role-card,
-      .project-card,
-      .edu-card,
-      .cred-card,
-      .skill-group {
+      .glass-card,
+      .contact-band {
         box-shadow: none !important;
+        backdrop-filter: none !important;
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1 !important;
         break-inside: avoid;
       }
 
-      .contact-band {
-        background: #F1F5F9 !important;
+      .contact-band h2,
+      .contact-band p {
         color: #0F172A !important;
-        border: 1px solid #CBD5E1 !important;
-        padding: 1.25rem !important;
       }
 
-      .contact-band p {
-        color: #334155 !important;
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 0.75rem !important;
       }
     }
   </style>
 </head>
 <body id="top">
-  <!-- Sticky Navigation -->
+  <!-- Sticky Glass Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand" aria-label="Faisal Abbasi home">
@@ -1635,8 +1876,8 @@
       </nav>
 
       <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch to dark theme" title="Toggle light/dark mode">
-          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch to light theme" title="Toggle dark/light mode">
+          <svg id="iconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line>
             <line x1="12" y1="21" x2="12" y2="23"></line>
@@ -1647,7 +1888,7 @@
             <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
-          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
@@ -1675,7 +1916,7 @@
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
+    <!-- Mobile Drawer -->
     <div id="mobileDrawer" class="mobile-drawer" role="dialog" aria-label="Mobile navigation">
       <div class="mobile-drawer-links">
         <a href="#about" class="nav-link mobile-nav-link">About</a>
@@ -1702,50 +1943,134 @@
   <main>
     <!-- Hero Section -->
     <section class="hero">
-      <div class="container">
-        <div class="hero-top">
-          <div class="hero-content">
-            <div class="status-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Based in Koblenz, Germany &middot; Open to hybrid (incl. Cologne / NRW) &amp; remote</span>
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <!-- Left Column -->
+          <div>
+            <div class="hero-badges-top">
+              <span class="portfolio-pill">PORTFOLIO</span>
+              <span class="status-line">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>Based in Koblenz / Cologne, Germany &middot; Open to hybrid &amp; remote</span>
+              </span>
             </div>
+
             <h1>Faisal Abbasi</h1>
-            <p class="hero-subtitle">Data &amp; BI Analyst &middot; Database &amp; Full-Stack Django Developer</p>
+            <p class="hero-subtitle">Data &amp; BI Analyst | Full-Stack Django Developer</p>
+
+            <a href="#top" class="url-badge" aria-label="Portfolio URL">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+              <span>abbasi-faisal.github.io</span>
+            </a>
+
             <p class="hero-bio">
-              Over 14 years of active IT experience across research consultancy, enterprise software, and telecommunications—with more than 10 years focused on relational databases, ETL pipelines, interactive BI dashboards, and data-quality systems. Currently building monitoring platforms at WIK GmbH while finishing my Master's in Web &amp; Data Science at the University of Koblenz.
+              Over 14 years of active IT experience across research consultancy, enterprise software, and telecommunications, with more than 10 years focused on relational databases, ETL pipelines, interactive BI dashboards, and data-quality systems. Currently building monitoring platforms at WIK GmbH while finishing my Master's in Web and Data Science at the University of Koblenz.
             </p>
+
             <div class="hero-actions">
               <a href="#projects" class="btn btn-primary">Explore Projects</a>
-              <a href="https://www.linkedin.com/in/faisal-aman-abbasi-04363b21/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                <span>LinkedIn Profile</span>
-                <span aria-hidden="true">&#8599;</span>
-              </a>
+              <a href="https://www.linkedin.com/in/faisal-aman-abbasi-04363b21/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn Profile &#8599;</a>
               <a href="mailto:faisal.17pk@gmail.com" class="btn btn-secondary">Email Me</a>
-              <a href="https://plasma.wik.org/" target="_blank" rel="noopener noreferrer" class="btn btn-chip">
-                <span>Live: PLASMA Platform &#8599;</span>
-              </a>
+              <a href="https://plasma.wik.org/" target="_blank" rel="noopener noreferrer" class="btn btn-cyan-outline">Live PLASMA &#8599;</a>
+            </div>
+
+            <div class="hero-chip-row" aria-label="Core focus areas">
+              <span class="hero-chip">SQL &amp; Databases</span>
+              <span class="hero-chip">Power BI</span>
+              <span class="hero-chip">Python (Pandas, Dash)</span>
+              <span class="hero-chip">Django</span>
+              <span class="hero-chip">ETL</span>
+              <span class="hero-chip">QA Systems</span>
             </div>
           </div>
 
-          <div class="hero-avatar-wrap" aria-hidden="true">
-            <div class="hero-avatar">FA</div>
+          <!-- Right Column: Pure CSS/SVG Analytics Showcase Card -->
+          <div class="showcase-wrap" aria-hidden="true">
+            <!-- Decorative frosted bar chart panel -->
+            <div class="showcase-bg-panel showcase-bg-left">
+              <svg viewBox="0 0 140 86" width="100%" height="100%" fill="none">
+                <rect x="8" y="46" width="14" height="32" rx="3" fill="#2563EB" opacity="0.55"></rect>
+                <rect x="30" y="34" width="14" height="44" rx="3" fill="#3B82F6" opacity="0.65"></rect>
+                <rect x="52" y="40" width="14" height="38" rx="3" fill="#4CC9F0" opacity="0.72"></rect>
+                <rect x="74" y="22" width="14" height="56" rx="3" fill="#3B82F6" opacity="0.82"></rect>
+                <rect x="96" y="14" width="14" height="64" rx="3" fill="#4CC9F0" opacity="0.9"></rect>
+                <rect x="118" y="28" width="14" height="50" rx="3" fill="#2563EB" opacity="0.7"></rect>
+              </svg>
+            </div>
+
+            <!-- Decorative frosted trend line panel -->
+            <div class="showcase-bg-panel showcase-bg-right">
+              <svg viewBox="0 0 160 90" width="100%" height="100%" fill="none">
+                <defs>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#4CC9F0" stop-opacity="0.38"></stop>
+                    <stop offset="100%" stop-color="#4CC9F0" stop-opacity="0"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M6 72 L36 56 L64 60 L96 36 L124 40 L154 14 L154 84 L6 84 Z" fill="url(#areaGrad)"></path>
+                <path d="M6 72 L36 56 L64 60 L96 36 L124 40 L154 14" stroke="#4CC9F0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                <circle cx="154" cy="14" r="3.5" fill="#4CC9F0"></circle>
+              </svg>
+            </div>
+
+            <!-- Foreground Laptop Preview Card -->
+            <div class="laptop-card">
+              <div class="laptop-chrome">
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+              </div>
+              <div class="laptop-screen">
+                <div class="screen-avatar">
+                  <div class="screen-avatar-inner">FA</div>
+                </div>
+                <p class="screen-name">Faisal Abbasi</p>
+                <p class="screen-role">Data &amp; BI Analyst &middot; Django Developer</p>
+                <span class="screen-org-chip">WIK GmbH &middot; Bad Honnef</span>
+
+                <div class="screen-mini-stats">
+                  <div class="mini-stat">
+                    <div class="mini-stat-val">14+ yrs</div>
+                    <div class="mini-stat-lbl">Active IT</div>
+                  </div>
+                  <div class="mini-stat">
+                    <div class="mini-stat-val">10+ yrs</div>
+                    <div class="mini-stat-lbl">Databases &amp; BI</div>
+                  </div>
+                </div>
+
+                <div class="screen-spark-wrap">
+                  <svg viewBox="0 0 260 36" width="100%" height="36" fill="none">
+                    <path d="M4 28 C 36 22, 52 30, 82 20 C 112 10, 134 22, 166 14 C 198 6, 224 12, 256 4" stroke="#4CC9F0" stroke-width="2" stroke-linecap="round"></path>
+                    <circle cx="82" cy="20" r="2.5" fill="#5BC0F8"></circle>
+                    <circle cx="166" cy="14" r="2.5" fill="#5BC0F8"></circle>
+                    <circle cx="256" cy="4" r="3" fill="#4CC9F0"></circle>
+                  </svg>
+                </div>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
           </div>
         </div>
 
+        <!-- 4-Card Glassmorphic Highlight Strip -->
         <div class="highlights-strip">
-          <div class="highlight-card">
-            <div class="highlight-value">14+ yrs</div>
+          <div class="glass-card highlight-card">
+            <div class="highlight-value">14+ Years</div>
             <div class="highlight-label">Active IT Experience</div>
           </div>
-          <div class="highlight-card">
-            <div class="highlight-value">10+ yrs</div>
-            <div class="highlight-label">Databases, BI &amp; Analytics</div>
+          <div class="glass-card highlight-card">
+            <div class="highlight-value">10+ Years</div>
+            <div class="highlight-label">Databases &amp; BI</div>
           </div>
-          <div class="highlight-card">
-            <div class="highlight-value">10 Segments</div>
-            <div class="highlight-label">Monitored in DOTT Platform</div>
+          <div class="glass-card highlight-card">
+            <div class="highlight-value">PLASMA &amp; DOTT</div>
+            <div class="highlight-label">Featured Platforms (10 OTT Segments)</div>
           </div>
-          <div class="highlight-card">
+          <div class="glass-card highlight-card">
             <div class="highlight-value">C2 English</div>
             <div class="highlight-label">Fluent Spoken &amp; Written</div>
           </div>
@@ -1753,7 +2078,7 @@
       </div>
     </section>
 
-    <!-- About / What I Do -->
+    <!-- What I Do -->
     <section id="about" class="section">
       <div class="container">
         <div class="section-header reveal">
@@ -1763,7 +2088,7 @@
         </div>
 
         <div class="grid-3">
-          <article class="cap-card reveal">
+          <article class="glass-card cap-card reveal">
             <div class="cap-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
@@ -1775,7 +2100,7 @@
             <p>Relational schemas (Oracle PL/SQL, MySQL, MS SQL Server), MongoDB, ODI, DTS-SSIS, and automated Python/SQL ETL pipelines built for consistency and auditability.</p>
           </article>
 
-          <article class="cap-card reveal">
+          <article class="glass-card cap-card reveal">
             <div class="cap-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="18" y1="20" x2="18" y2="10"></line>
@@ -1784,10 +2109,10 @@
               </svg>
             </div>
             <h3>BI Dashboards &amp; Analytics</h3>
-            <p>Interactive web dashboards and reporting in Power BI, Oracle BI, Plotly, Dash, Matplotlib, and Pandas—paired with multi-level filters, data exports, and clear user documentation.</p>
+            <p>Interactive web dashboards and reporting in Power BI, Oracle BI, Plotly, Dash, Matplotlib, and Pandas, paired with multi-level filters, data exports, and clear user documentation.</p>
           </article>
 
-          <article class="cap-card reveal">
+          <article class="glass-card cap-card reveal">
             <div class="cap-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -1801,7 +2126,7 @@
       </div>
     </section>
 
-    <!-- Work Experience -->
+    <!-- Experience -->
     <section id="experience" class="section">
       <div class="container">
         <div class="section-header reveal">
@@ -1810,59 +2135,59 @@
         </div>
 
         <div class="timeline">
-          <article class="role-card reveal">
+          <article class="glass-card role-card reveal">
             <div class="role-header">
               <div>
                 <h3 class="role-title">Data &amp; BI Analyst, Full Stack Django Developer</h3>
-                <p class="role-org">WIK GmbH (Markets &amp; Perspectives Dept.), Bad Honnef, Germany</p>
+                <p class="role-org">WIK GmbH (Markets &amp; Perspectives Department), Bad Honnef, Germany</p>
               </div>
               <div class="role-meta">
-                <span class="date-badge">06/2021 – Present</span>
+                <span class="date-badge">06/2021 - Present</span>
                 <span class="sector-tag">Research &amp; Consultancy</span>
               </div>
             </div>
             <ul class="role-bullets">
-              <li>Design, build, and maintain relational databases in MySQL, MS SQL Server, and Oracle, along with automated data collection, refresh, and ETL scripts.</li>
-              <li>Develop full-stack Django and Python web applications (HTML, CSS, Bootstrap, JavaScript) with multi-level filtering and CSV/chart exports deployed on cloud hosting.</li>
-              <li>Turn research and business questions into interactive dashboards in Power BI, Plotly, Dash, Dash-Bootstrap, and Matplotlib, plus geospatial analysis in Python and SQL.</li>
-              <li>Support projects for German federal ministries (including BMDV), regulatory authorities, and the European Commission with technical implementation, validation checks, and data analysis.</li>
+              <li>Build and maintain relational databases (MySQL, MS SQL Server, Oracle) with automated Python and SQL ETL pipelines.</li>
+              <li>Develop full-stack Django and Python web applications with HTML, CSS, Bootstrap, and JavaScript, featuring multi-level filters and data exports deployed on cloud hosting.</li>
+              <li>Create interactive dashboards in Power BI, Plotly, Dash, Dash-Bootstrap, Matplotlib, and Pandas, plus geospatial analysis in Python and SQL.</li>
+              <li>Deliver technical analysis and validation checks for German federal ministries (including BMDV), regulators, and European Commission project teams.</li>
             </ul>
           </article>
 
-          <article class="role-card reveal">
+          <article class="glass-card role-card reveal">
             <div class="role-header">
               <div>
                 <h3 class="role-title">Technical Account Manager</h3>
                 <p class="role-org">Oracle Systems Pakistan (Pvt.) Limited</p>
               </div>
               <div class="role-meta">
-                <span class="date-badge">05/2015 – 02/2020</span>
+                <span class="date-badge">05/2015 - 02/2020</span>
                 <span class="sector-tag">Enterprise Software</span>
               </div>
             </div>
             <ul class="role-bullets">
-              <li>Supported enterprise clients running Siebel CRM, Oracle Data Integrator (ODI), Oracle BI (OBI), and Oracle Databases—investigating production issues and implementing lasting fixes.</li>
-              <li>Wrote Oracle PL/SQL scripts and stored procedures to trace root causes, check operational data quality, and handle defect tracking and reporting.</li>
-              <li>Ran requirements workshops, modeled business processes, trained end users, and coordinated between business stakeholders and engineering teams, including the MUP Siebel 8.0 to 8.2 upgrade.</li>
+              <li>Handled enterprise Siebel CRM, ODI, OBI, and Oracle Database troubleshooting and root-cause fixes across production environments.</li>
+              <li>Wrote PL/SQL scripts and stored procedures for data integrity, operational quality checks, and defect reports.</li>
+              <li>Led requirements gathering, business process modeling, user training, and change management, including the MUP Siebel 8.0 to 8.2 upgrade.</li>
             </ul>
           </article>
 
-          <article class="role-card reveal">
+          <article class="glass-card role-card reveal">
             <div class="role-header">
               <div>
                 <h3 class="role-title">System Analyst Programmer</h3>
                 <p class="role-org">Mobilink GSM (VimpelCom Telecom)</p>
               </div>
               <div class="role-meta">
-                <span class="date-badge">08/2008 – 11/2012</span>
+                <span class="date-badge">08/2008 - 11/2012</span>
                 <span class="sector-tag">Telecommunications</span>
               </div>
             </div>
             <ul class="role-bullets">
-              <li>Gathered internal requirements, resolved legacy workflow bottlenecks, and built web and enterprise applications using ASP.Net, MS SQL, Oracle, and DTS-SSIS.</li>
-              <li>Delivered QA and operations systems (Smart Quality Evaluation Tool, CC-Dot Point System, Logger) for call-center agent scoring, queue balancing, and team-lead workload visibility.</li>
-              <li>Developed CRM-to-finance reconciliation checks (Smart Audit System), high-volume CDR billing summaries (Tracker Billing Application), and SIM demand forecasting (SIM Inventory Management).</li>
-              <li>Executed the Warid Telecom prepaid subscriber migration (millions of records into Oracle Siebel CRM) under tight downtime limits with strict data-validation checks.</li>
+              <li>Analyzed requirements and workflow bottlenecks to build internal ASP.Net, Java, MS SQL, Oracle, and DTS-SSIS applications.</li>
+              <li>Delivered QA and operations tools including the Smart Quality Evaluation Tool, CC-Dot Point System, and Logger.</li>
+              <li>Engineered CRM-to-finance reconciliation audits via the Smart Audit System, Tracker Billing CDR summaries, and SIM Inventory demand forecasting.</li>
+              <li>Executed the Warid-to-Mobilink prepaid subscriber migration of millions of records into Oracle Siebel CRM under tight downtime and strict validation.</li>
             </ul>
           </article>
         </div>
@@ -1875,7 +2200,7 @@
         <div class="section-header reveal">
           <span class="section-eyebrow">Portfolio</span>
           <h2 class="section-title">Selected Projects</h2>
-          <p class="section-desc">Filter by domain or open any card for full technical details, deliverables, and live links where available.</p>
+          <p class="section-desc">Filter by domain or open any card for full technical details, monitored segments, and live links where available.</p>
         </div>
 
         <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filter projects by category"></div>
@@ -1883,34 +2208,34 @@
       </div>
     </section>
 
-    <!-- Research & Policy Studies -->
+    <!-- Research & Working Papers -->
     <section id="research" class="section">
       <div class="container">
         <div class="section-header reveal">
           <span class="section-eyebrow">Publications &amp; Policy</span>
-          <h2 class="section-title">Research &amp; Policy Studies</h2>
-          <p class="section-desc">Technical and analytical contributions to regulatory studies and working papers in Europe.</p>
+          <h2 class="section-title">Research &amp; Working Papers</h2>
+          <p class="section-desc">Technical and analytical contributions to regulatory studies and working papers across Europe.</p>
         </div>
 
         <div class="research-list">
-          <div class="research-item reveal">
-            <span class="research-pill">2025 &middot; WIK Working Paper</span>
-            <span class="research-title">A cross-domain framework for auditing algorithms (WIK research program, 2025)</span>
+          <div class="glass-card research-item reveal">
+            <span class="research-pill">WIK research program working paper &middot; 2025</span>
+            <span class="research-title">&ldquo;A cross-domain framework for auditing algorithms&rdquo;</span>
           </div>
-          <div class="research-item reveal">
-            <span class="research-pill">European Commission &middot; DMA</span>
-            <span class="research-title">DMA – Study on Online Social Networks Interoperability</span>
+          <div class="glass-card research-item reveal">
+            <span class="research-pill">European Commission</span>
+            <span class="research-title">DMA &mdash; Study on Online Social Networks Interoperability</span>
           </div>
-          <div class="research-item reveal">
-            <span class="research-pill">European Commission &middot; DMA</span>
-            <span class="research-title">DMA – Study on Mobile Ecosystems (Technical &amp; Security Issues)</span>
+          <div class="glass-card research-item reveal">
+            <span class="research-pill">European Commission</span>
+            <span class="research-title">DMA &mdash; Study on Mobile Ecosystems (Technical &amp; Security Issues)</span>
           </div>
-          <div class="research-item reveal">
-            <span class="research-pill">2023 &middot; WIK Research Program</span>
+          <div class="glass-card research-item reveal">
+            <span class="research-pill">WIK research program &middot; 2023</span>
             <span class="research-title">Study on content moderation on online platforms</span>
           </div>
-          <div class="research-item reveal">
-            <span class="research-pill">2023 &middot; WIK Research Program</span>
+          <div class="glass-card research-item reveal">
+            <span class="research-pill">WIK research program &middot; 2023</span>
             <span class="research-title">Study on access charges in software-based termination monopolies</span>
           </div>
         </div>
@@ -1923,7 +2248,7 @@
         <div class="section-header reveal">
           <span class="section-eyebrow">Capabilities</span>
           <h2 class="section-title">Technical Skills</h2>
-          <p class="section-desc">Grouped by domain. Use the filter below to quickly highlight matching tools and technologies.</p>
+          <p class="section-desc">Grouped by domain. Use the live search to highlight matching tools and technologies.</p>
         </div>
 
         <div class="skills-toolbar">
@@ -1932,9 +2257,9 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <label for="skillSearch" class="sr-only">Filter skills</label>
-            <input id="skillSearch" class="skill-search" type="search" placeholder="Filter skills, e.g., Oracle, Dash, Docker..." autocomplete="off" />
-            <button id="clearSkillSearch" class="clear-search" type="button" aria-label="Clear skill filter">&times;</button>
+            <label for="skillSearch" class="sr-only">Filter tools</label>
+            <input id="skillSearch" class="skill-search" type="search" placeholder="Filter tools, e.g. Power BI, PL/SQL, Django, Docker..." autocomplete="off" />
+            <button id="clearSkillSearch" class="clear-search" type="button" aria-label="Clear tool filter">&times;</button>
           </div>
           <div id="skillMatchStatus" class="match-status" aria-live="polite"></div>
         </div>
@@ -1943,7 +2268,7 @@
       </div>
     </section>
 
-    <!-- Education, Certifications & Languages -->
+    <!-- Education, Certifications, Awards & Languages -->
     <section id="education" class="section">
       <div class="container">
         <div class="section-header reveal">
@@ -1952,30 +2277,30 @@
         </div>
 
         <div class="edu-grid">
-          <article class="edu-card reveal">
+          <article class="glass-card edu-card reveal">
             <div class="edu-top">
               <h3 class="edu-degree">Master in Web and Data Science (in progress)</h3>
-              <span class="date-badge">2021 – Present</span>
+              <span class="date-badge">2021 - Present</span>
             </div>
             <p class="edu-school">University of Koblenz, Germany</p>
-            <p class="edu-focus">Focus: web &amp; data-intensive systems, automated analysis of web data, data analysis &amp; visualization, machine learning &amp; AI, techno-sociological interactions.</p>
+            <p class="edu-focus">Focus: data analysis and visualization, automated analysis of web data, web and data-intensive systems, machine learning and AI, techno-sociological interactions.</p>
           </article>
 
-          <article class="edu-card reveal">
+          <article class="glass-card edu-card reveal">
             <div class="edu-top">
               <h3 class="edu-degree">Bachelor in Computer Engineering</h3>
-              <span class="date-badge">2003 – 2007</span>
+              <span class="date-badge">2003 - 2007</span>
             </div>
             <p class="edu-school">Bahria University, Karachi, Pakistan</p>
-            <p class="edu-focus">Focus: RDBMS, OOP (C++, Java), data structures &amp; algorithms, software engineering, computer architecture, data communication, AI &amp; neural networks. First Prize final year project (Autonomous Maze Pathfinder Robot).</p>
+            <p class="edu-focus">Focus: RDBMS, OOP (C++, Java), data structures and algorithms, software engineering, computer architecture, data communication, AI and neural networks. Final year project: Autonomous Maze Pathfinder Robot (8051 microcontroller, C; first prize).</p>
           </article>
         </div>
 
         <div class="grid-3">
-          <article class="cred-card reveal">
+          <article class="glass-card cred-card reveal">
             <h3>Certifications &amp; Training</h3>
             <ul class="cred-list">
-              <li>PMP Training (35 hrs)</li>
+              <li>PMP Training (35 hours)</li>
               <li>STUMPED Project Manager</li>
               <li>C++ Certification (8 weeks)</li>
               <li>Advance Diploma in IT</li>
@@ -1984,8 +2309,8 @@
             </ul>
           </article>
 
-          <article class="cred-card reveal">
-            <h3>Recognition &amp; Awards</h3>
+          <article class="glass-card cred-card reveal">
+            <h3>Awards &amp; Recognition</h3>
             <ul class="cred-list">
               <li>Mobilink Best Performer</li>
               <li>Employee of the Month</li>
@@ -1995,12 +2320,12 @@
             </ul>
           </article>
 
-          <article class="cred-card reveal">
+          <article class="glass-card cred-card reveal">
             <h3>Languages</h3>
             <div class="lang-list">
               <div class="lang-row">
                 <span>English</span>
-                <span class="cefr-pill">C2 — Fluent</span>
+                <span class="cefr-pill">C2 &middot; Fluent</span>
               </div>
               <div class="lang-row">
                 <span>Urdu</span>
@@ -2008,7 +2333,7 @@
               </div>
               <div class="lang-row">
                 <span>German</span>
-                <span class="cefr-pill">A1 — Basic</span>
+                <span class="cefr-pill">A1 &middot; Basic</span>
               </div>
             </div>
           </article>
@@ -2022,13 +2347,14 @@
         <div class="contact-band reveal">
           <h2>Let's connect</h2>
           <p>
-            Open to data analytics, BI, and full-stack opportunities—based in Koblenz, Germany and available for hybrid roles in Cologne / NRW or remote collaboration. References available on request.
+            Open to Data &amp; BI Analyst, analytics engineering, or full-stack Django roles. Based in Koblenz / Cologne, Germany and available for hybrid opportunities in Cologne / NRW or remote collaboration.
           </p>
           <div class="contact-actions">
-            <a href="mailto:faisal.17pk@gmail.com" class="btn btn-white">Email faisal.17pk@gmail.com</a>
-            <button id="copyEmailBtn" type="button" class="btn btn-glass">Copy Email</button>
-            <a href="https://www.linkedin.com/in/faisal-aman-abbasi-04363b21/" target="_blank" rel="noopener noreferrer" class="btn btn-glass">Connect on LinkedIn &#8599;</a>
-            <a href="https://plasma.wik.org/" target="_blank" rel="noopener noreferrer" class="btn btn-glass">View PLASMA &#8599;</a>
+            <button id="copyEmailBtn" type="button" class="btn btn-white">Copy Email</button>
+            <a href="mailto:faisal.17pk@gmail.com" class="btn btn-glass">Send Email &#8599;</a>
+            <a href="https://www.linkedin.com/in/faisal-aman-abbasi-04363b21/" target="_blank" rel="noopener noreferrer" class="btn btn-glass">LinkedIn &#8599;</a>
+            <a href="https://github.com/abbasi-faisal" target="_blank" rel="noopener noreferrer" class="btn btn-glass">GitHub &#8599;</a>
+            <a href="https://plasma.wik.org/" target="_blank" rel="noopener noreferrer" class="btn btn-glass">Live PLASMA &#8599;</a>
           </div>
         </div>
       </div>
@@ -2043,9 +2369,9 @@
     </div>
   </footer>
 
-  <!-- Project Detail Modal -->
+  <!-- Accessible Project Detail Modal -->
   <div id="projectModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-    <div class="modal" id="projectModal">
+    <div class="modal">
       <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close project details">&times;</button>
       <div id="modalEyebrow" class="modal-eyebrow"></div>
       <h3 id="modalTitle" class="modal-title"></h3>
@@ -2079,25 +2405,25 @@
       const PROJECTS = [
         {
           id: 'plasma',
-          title: 'PLASMA — Platform & Service Monitoring & Analytics',
-          org: 'WIK GmbH / BMDV',
-          year: '2023–2024',
-          role: 'Full-stack lead developer',
+          title: 'PLASMA Monitoring Platform',
+          org: 'BMDV / WIK GmbH',
+          year: '2023-2024',
+          role: 'Lead full-stack developer',
           categories: ['Data & BI', 'Web & Full-Stack'],
-          summary: 'Comprehensive indicator database and live monitoring dashboard tracking development, utilization, and revenue streams of internet-based services across Germany. Cloud hosted.',
-          description: 'Full-stack lead developer. Comprehensive indicator database and live monitoring dashboard tracking development, utilization, and revenue streams of internet-based services across Germany. Cloud hosted.',
+          summary: 'Database and live monitoring dashboard tracking development, utilization, and revenue streams of internet-based services in Germany across market segments.',
+          description: 'Lead full-stack developer. Database and live monitoring dashboard tracking development, utilization, and revenue streams of internet-based services in Germany across market segments and categories, deployed on cloud hosting.',
           stack: ['Python', 'Django', 'MySQL', 'Plotly', 'Dash', 'Cloud Hosting'],
           link: { url: 'https://plasma.wik.org/', label: 'Open Live Platform ↗' }
         },
         {
           id: 'dott',
-          title: 'DOTT — Database for OTT Services in Germany',
+          title: 'DOTT Database for OTT Services',
           org: 'WIK GmbH',
-          year: '2021–2022',
+          year: '2021-2022',
           role: 'Lead full-stack developer',
           categories: ['Data & BI', 'Web & Full-Stack'],
-          summary: 'Multi-indicator MySQL database and Django visualization web app with multi-level filtration and exportable interactive charts across 10 digital segments.',
-          description: 'Lead full-stack developer. Multi-indicator MySQL database and Django visualization web app with multi-level filtration and exportable interactive charts across 10 digital segments.',
+          summary: 'Multi-indicator MySQL database and Django visualization web app with multi-level filters and exportable interactive charts across 10 digital segments.',
+          description: 'Lead full-stack developer. Multi-indicator MySQL database and Django visualization web app with multi-level filters and exportable interactive charts covering 10 verified digital segments.',
           segments: [
             'Video', 'Audio', 'Messenger', 'App Stores', 'Cloud Network',
             'E-Commerce', 'Mobile Payment', 'Travel Booking', 'Social Networks', 'Search Engines'
@@ -2106,26 +2432,14 @@
           link: null
         },
         {
-          id: 'warid-migration',
-          title: 'Warid-to-Mobilink Prepaid Migration',
-          org: 'Mobilink GSM',
-          year: 'Mobilink GSM',
-          role: 'Database & Migration Developer',
-          categories: ['QA & Telecom'],
-          summary: 'Executed the migration of Warid Telecom\'s prepaid subscriber base (millions of records) into Mobilink\'s Siebel CRM Oracle database under tight downtime limits with strict validation checks.',
-          description: 'Executed the migration of Warid Telecom\'s prepaid subscriber base (millions of records) into Mobilink\'s Siebel CRM Oracle database under tight downtime limits with strict data-integrity, security, and validation checks.',
-          stack: ['Oracle DB', 'PL/SQL', 'Siebel CRM', 'Data Validation'],
-          link: null
-        },
-        {
           id: 'smart-qa',
           title: 'Smart Quality Evaluation Tool',
           org: 'Mobilink GSM',
           year: 'Mobilink GSM',
           role: 'System Analyst Programmer',
-          categories: ['QA & Telecom', 'Web & Full-Stack'],
-          summary: 'Web-based application integrated with the Avaya call-center platform to evaluate call-center agent quality across multiple criteria.',
-          description: 'Web-based application integrated with the Avaya call-center platform to evaluate call-center agent quality across multiple criteria.',
+          categories: ['QA & Telecom', 'Data & BI'],
+          summary: 'Avaya-integrated call-center QA evaluation web app scoring agent quality across multiple indicators.',
+          description: 'Avaya-integrated call-center QA evaluation web app scoring agent quality across multiple indicators.',
           stack: ['Avaya Integration', 'ASP.Net', 'SQL', 'Web UI'],
           link: null
         },
@@ -2135,9 +2449,9 @@
           org: 'Mobilink GSM',
           year: 'Mobilink GSM',
           role: 'System Analyst Programmer',
-          categories: ['QA & Telecom'],
-          summary: 'Nationwide fallback CRM ticketing and routing application used across Mobilink contact centers when e-Point or Siebel were unavailable—priority assignment and QA workload analysis.',
-          description: 'Nationwide fallback CRM ticketing and routing application used across Mobilink contact centers when e-Point or Siebel were unavailable—priority assignment, activity tracking, and QA workload analysis by team lead.',
+          categories: ['QA & Telecom', 'Web & Full-Stack'],
+          summary: 'Nationwide fallback CRM ticket-routing app when e-Point/Siebel were unavailable; priority assignment, activity rerouting to team leads, and QA workload views.',
+          description: 'Nationwide fallback CRM ticket-routing app when e-Point/Siebel were unavailable; priority assignment, activity rerouting to team leads, and QA workload views.',
           stack: ['ASP.Net', 'MS SQL', 'Oracle', 'Workflow Routing'],
           link: null
         },
@@ -2148,9 +2462,33 @@
           year: 'Mobilink GSM',
           role: 'System Analyst Programmer',
           categories: ['QA & Telecom', 'Data & BI'],
-          summary: 'Automated reconciliation application comparing CRM database records against internal financial transactions to surface discrepancies for audit review.',
-          description: 'Automated reconciliation application comparing CRM database records against internal financial transactions to surface discrepancies for audit review.',
+          summary: 'Automated auditing tool reconciling CRM database records against internal financial transactions.',
+          description: 'Automated auditing tool reconciling CRM database records against internal financial transactions.',
           stack: ['SQL', 'Oracle', 'Audit Logic', 'Reporting'],
+          link: null
+        },
+        {
+          id: 'warid-migration',
+          title: 'Warid-to-Mobilink Prepaid Migration',
+          org: 'Mobilink GSM',
+          year: 'Mobilink GSM',
+          role: 'Database & Migration Developer',
+          categories: ['QA & Telecom'],
+          summary: 'Migrated Warid Telecom\'s prepaid subscriber base (millions of records) into Mobilink\'s Oracle Siebel CRM database under tight downtime limits and strict data validations.',
+          description: 'Migrated Warid Telecom\'s prepaid subscriber base (millions of records) into Mobilink\'s Oracle Siebel CRM database under tight downtime limits and strict data validations.',
+          stack: ['Oracle DB', 'PL/SQL', 'Siebel CRM', 'Data Validation'],
+          link: null
+        },
+        {
+          id: 'sim-jsp',
+          title: 'SIM Inventory & JSP Management Systems',
+          org: 'Mobilink GSM',
+          year: '2008-2011',
+          role: 'System Analyst Programmer',
+          categories: ['Data & BI', 'Web & Full-Stack'],
+          summary: 'Supply-chain forecasting tool analyzing historical SIM consumption to recommend stock replenishment automatically, plus Jazz Service Points (JSP) tracking across Pakistan using Google Maps.',
+          description: 'Supply-chain forecasting tool analyzing historical SIM consumption to recommend stock replenishment automatically, plus Jazz Service Points (JSP) tracking across Pakistan using Google Maps integration.',
+          stack: ['ASP.Net', 'SQL Server', 'Google Maps API', 'Forecasting'],
           link: null
         },
         {
@@ -2159,22 +2497,10 @@
           org: 'Mobilink GSM',
           year: 'Mobilink GSM',
           role: 'System Analyst Programmer',
-          categories: ['Data & BI', 'QA & Telecom'],
-          summary: 'High-volume Call Detail Record (CDR) engine aggregating millions of tracking-company records into summarized billing outputs.',
-          description: 'High-volume Call Detail Record (CDR) engine aggregating millions of tracking-company records into summarized billing outputs.',
+          categories: ['QA & Telecom', 'Data & BI'],
+          summary: 'CDR processing engine summarizing millions of tracking records into structured billing data.',
+          description: 'CDR processing engine summarizing millions of tracking records into structured billing data.',
           stack: ['SQL', 'ETL Processing', 'CDR Aggregation'],
-          link: null
-        },
-        {
-          id: 'sim-jsp',
-          title: 'SIM Inventory & JSP Management Systems',
-          org: 'Mobilink GSM',
-          year: '2008–2011',
-          role: 'System Analyst Programmer',
-          categories: ['Data & BI', 'Web & Full-Stack'],
-          summary: 'Supply-chain web application forecasting SIM demand from historical consumption, paired with Jazz Service Points tracking across Pakistan using Google Maps integration.',
-          description: 'Supply-chain web application forecasting SIM demand from historical consumption to guide remote stock levels, paired with Jazz Service Points tracking across Pakistan using Google Maps integration.',
-          stack: ['ASP.Net', 'SQL Server', 'Google Maps API', 'Forecasting'],
           link: null
         },
         {
@@ -2183,9 +2509,9 @@
           org: 'Mobilink GSM',
           year: 'Mobilink GSM',
           role: 'System Analyst Programmer',
-          categories: ['QA & Telecom', 'Web & Full-Stack'],
-          summary: 'Customer-service workload balancer and team performance reporting tool (Logger), plus Visa-powered Indigo Reward Card status and points tracking system.',
-          description: 'Multi-purpose customer-service workload balancer and team performance reporting tool (Logger), plus Visa-powered Indigo Reward Card status and points tracking system.',
+          categories: ['QA & Telecom'],
+          summary: 'Logger balanced customer-service workloads with performance reports; Indigo Rewards Manager tracked Visa-powered loyalty card status and reward points.',
+          description: 'Logger balanced customer-service workloads with team and individual performance reports; Indigo Rewards Manager tracked Visa-powered loyalty card status and reward points. Also contributed to Centralized Information Solution, E-Voucher Live, and Postpaid Management System.',
           stack: ['ASP.Net', 'SQL', 'Reporting', 'CRM'],
           link: null
         },
@@ -2194,10 +2520,10 @@
           title: 'Autonomous Maze Pathfinder Robot',
           org: 'Bahria University',
           year: '2007 · First Prize',
-          role: 'Final Year Computer Engineering Project',
+          role: 'Final-year Computer Engineering project',
           categories: ['Engineering'],
-          summary: 'First-prize final year Computer Engineering project—autonomous pathfinding robot built on an 8051 microcontroller programmed in C.',
-          description: 'Final year Computer Engineering project winning first prize—autonomous pathfinding robot built on an 8051 microcontroller programmed in C.',
+          summary: 'Final-year Computer Engineering project built on an 8051 microcontroller programmed in C (First Prize).',
+          description: 'Final-year Computer Engineering project built on an 8051 microcontroller programmed in C (First Prize).',
           stack: ['8051 Microcontroller', 'Embedded C', 'Pathfinding'],
           link: { url: 'https://youtu.be/pzsaGr6Oe30', label: 'Watch Demo Video ↗' }
         }
@@ -2208,7 +2534,7 @@
           title: 'BI & Visualization',
           skills: [
             'Microsoft Power BI', 'Oracle BI (OBI)', 'Plotly', 'Dash',
-            'Dash-Bootstrap', 'Matplotlib', 'KPI Reporting', 'Interactive Web Dashboards'
+            'Dash-Bootstrap', 'Matplotlib', 'KPI Reporting', 'Web Dashboards'
           ]
         },
         {
@@ -2221,15 +2547,15 @@
         {
           title: 'Databases & ETL',
           skills: [
-            'Oracle Database', 'Oracle PL/SQL', 'MySQL', 'MS SQL Server',
-            'MongoDB', 'ODI', 'DTS-SSIS', 'Data Warehousing', 'Automated ETL', 'Siebel CRM (8.0 / 8.2)'
+            'SQL', 'Oracle PL/SQL', 'MySQL', 'MS SQL Server', 'Oracle Database',
+            'MongoDB', 'ODI', 'DTS-SSIS', 'Data Warehousing', 'Automated ETL'
           ]
         },
         {
-          title: 'Languages & Web',
+          title: 'Web & Enterprise Dev',
           skills: [
-            'Python', 'Django', 'SQL', 'Java', 'JavaScript',
-            'HTML', 'CSS', 'Bootstrap', 'C/C++', 'C#', 'VB.Net', 'ASP.Net'
+            'Django', 'Python', 'Java', 'JavaScript', 'HTML', 'CSS',
+            'Bootstrap', 'C/C++', 'C#', 'VB.Net', 'ASP.Net', 'Siebel CRM (8.0 / 8.2)'
           ]
         },
         {
@@ -2241,10 +2567,14 @@
         }
       ];
 
+      const TOTAL_TOOLS = SKILL_GROUPS.reduce(function (sum, g) {
+        return sum + g.skills.length;
+      }, 0);
+
       const FILTER_CATEGORIES = ['All', 'Data & BI', 'Web & Full-Stack', 'QA & Telecom', 'Engineering'];
 
       /* =========================
-         Theme Toggle (persisted)
+         Theme Toggle (Default Dark)
          ========================= */
       const root = document.documentElement;
       const themeToggle = document.getElementById('themeToggle');
@@ -2252,32 +2582,28 @@
       const iconMoon = document.getElementById('iconMoon');
 
       function applyTheme(theme) {
-        if (theme === 'dark') {
+        if (theme === 'light') {
+          root.setAttribute('data-theme', 'light');
+          iconSun.style.display = 'none';
+          iconMoon.style.display = 'block';
+          themeToggle.setAttribute('aria-label', 'Switch to dark theme');
+        } else {
           root.setAttribute('data-theme', 'dark');
           iconSun.style.display = 'block';
           iconMoon.style.display = 'none';
           themeToggle.setAttribute('aria-label', 'Switch to light theme');
-        } else {
-          root.removeAttribute('data-theme');
-          iconSun.style.display = 'none';
-          iconMoon.style.display = 'block';
-          themeToggle.setAttribute('aria-label', 'Switch to dark theme');
         }
       }
 
       try {
         const savedTheme = localStorage.getItem('fa_theme');
-        if (savedTheme === 'dark' || savedTheme === 'light') {
-          applyTheme(savedTheme);
-        } else {
-          applyTheme('light');
-        }
+        applyTheme(savedTheme === 'light' ? 'light' : 'dark');
       } catch (e) {
-        applyTheme('light');
+        applyTheme('dark');
       }
 
       themeToggle.addEventListener('click', function () {
-        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         applyTheme(next);
         try {
           localStorage.setItem('fa_theme', next);
@@ -2313,7 +2639,19 @@
       });
 
       /* =========================
-         Projects Rendering & Filter
+         Helpers
+         ========================= */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* =========================
+         Projects Filtering & Grid
          ========================= */
       const filtersEl = document.getElementById('projectFilters');
       const projectsGrid = document.getElementById('projectsGrid');
@@ -2329,29 +2667,12 @@
           const isActive = cat === activeFilter;
           return (
             '<button type="button" role="tab" aria-selected="' + isActive + '" ' +
-            'class="filter-btn' + (isActive ? ' active' : '') + '" data-cat="' + cat + '">' +
-            '<span>' + cat + '</span>' +
+            'class="filter-btn' + (isActive ? ' active' : '') + '" data-cat="' + escapeHtml(cat) + '">' +
+            '<span>' + escapeHtml(cat) + '</span>' +
             '<span class="filter-count">' + getCount(cat) + '</span>' +
             '</button>'
           );
         }).join('');
-
-        filtersEl.querySelectorAll('.filter-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            activeFilter = btn.getAttribute('data-cat');
-            renderFilters();
-            renderProjects();
-          });
-        });
-      }
-
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
       }
 
       function renderProjects() {
@@ -2360,7 +2681,7 @@
           : PROJECTS.filter(function (p) { return p.categories.includes(activeFilter); });
 
         projectsGrid.innerHTML = list.map(function (p) {
-          const topTags = p.stack.slice(0, 3).map(function (t) {
+          const tags = p.stack.slice(0, 3).map(function (t) {
             return '<span class="tech-tag">' + escapeHtml(t) + '</span>';
           }).join('');
 
@@ -2371,7 +2692,7 @@
             : '';
 
           return (
-            '<article class="project-card">' +
+            '<article class="glass-card project-card">' +
               '<div class="project-top">' +
                 '<span class="project-cat">' + escapeHtml(p.categories[0]) + '</span>' +
                 '<span class="project-year">' + escapeHtml(p.year === p.org ? '' : p.year) + '</span>' +
@@ -2379,21 +2700,32 @@
               '<h3 class="project-title">' + escapeHtml(p.title) + '</h3>' +
               '<p class="project-org">' + escapeHtml(p.org) + '</p>' +
               '<p class="project-summary">' + escapeHtml(p.summary) + '</p>' +
-              '<div class="tech-tags">' + topTags + '</div>' +
+              '<div class="tech-tags">' + tags + '</div>' +
               '<div class="project-footer">' +
-                '<button type="button" class="details-btn" data-project-id="' + escapeHtml(p.id) + '" aria-label="View details for ' + escapeHtml(p.title) + '">View details &#8594;</button>' +
+                '<button type="button" class="details-btn" data-project-id="' + escapeHtml(p.id) + '" aria-label="View details for ' + escapeHtml(p.title) + '">View Details &#8594;</button>' +
                 extHtml +
               '</div>' +
             '</article>'
           );
         }).join('');
-
-        projectsGrid.querySelectorAll('.details-btn').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            openModal(btn.getAttribute('data-project-id'));
-          });
-        });
       }
+
+      // Event delegation for filter buttons
+      filtersEl.addEventListener('click', function (e) {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        activeFilter = btn.getAttribute('data-cat');
+        renderFilters();
+        renderProjects();
+      });
+
+      // Event delegation for project modal triggers
+      projectsGrid.addEventListener('click', function (e) {
+        const btn = e.target.closest('.details-btn');
+        if (btn) {
+          openModal(btn.getAttribute('data-project-id'));
+        }
+      });
 
       /* =========================
          Accessible Project Modal
@@ -2438,10 +2770,8 @@
         if (project.link) {
           actionsHtml += '<a href="' + escapeHtml(project.link.url) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary">' + escapeHtml(project.link.label) + '</a>';
         }
-        actionsHtml += '<button type="button" class="btn btn-secondary" id="modalDoneBtn">Close</button>';
+        actionsHtml += '<button type="button" class="btn btn-secondary" data-modal-close="true">Close</button>';
         modalActions.innerHTML = actionsHtml;
-
-        document.getElementById('modalDoneBtn').addEventListener('click', closeModal);
 
         modalBackdrop.classList.add('open');
         modalBackdrop.setAttribute('aria-hidden', 'false');
@@ -2460,7 +2790,7 @@
 
       modalCloseBtn.addEventListener('click', closeModal);
       modalBackdrop.addEventListener('click', function (e) {
-        if (e.target === modalBackdrop) {
+        if (e.target === modalBackdrop || e.target.closest('[data-modal-close="true"]')) {
           closeModal();
         }
       });
@@ -2472,7 +2802,7 @@
       });
 
       /* =========================
-         Skills Rendering & Search
+         Skills Live Search
          ========================= */
       const skillsGrid = document.getElementById('skillsGrid');
       const skillSearch = document.getElementById('skillSearch');
@@ -2495,7 +2825,7 @@
           }).join('');
 
           return (
-            '<div class="skill-group">' +
+            '<div class="glass-card skill-group">' +
               '<h3>' + escapeHtml(group.title) + '</h3>' +
               '<div class="skill-pills">' + pills + '</div>' +
             '</div>'
@@ -2504,9 +2834,9 @@
 
         clearSkillSearch.classList.toggle('visible', q.length > 0);
         if (q) {
-          skillMatchStatus.textContent = totalMatches + ' match' + (totalMatches === 1 ? '' : 'es') + ' for "' + query.trim() + '"';
+          skillMatchStatus.textContent = 'Showing ' + totalMatches + ' of ' + TOTAL_TOOLS + ' tools';
         } else {
-          skillMatchStatus.textContent = '';
+          skillMatchStatus.textContent = 'Showing ' + TOTAL_TOOLS + ' of ' + TOTAL_TOOLS + ' tools';
         }
       }
 
@@ -2521,7 +2851,7 @@
       });
 
       /* =========================
-         Copy Email + Toast
+         Copy Email + Cyan Toast
          ========================= */
       const copyEmailBtn = document.getElementById('copyEmailBtn');
       const toast = document.getElementById('toast');
@@ -2555,7 +2885,7 @@
       });
 
       /* =========================
-         Active Nav Highlight
+         Scroll-Spy & Reveal
          ========================= */
       const sections = document.querySelectorAll('section[id]');
       const desktopNavLinks = document.querySelectorAll('.nav-links .nav-link');
@@ -2576,7 +2906,6 @@
           navObserver.observe(sec);
         });
 
-        /* Scroll reveal animation */
         const revealObserver = new IntersectionObserver(function (entries, observer) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
@@ -2584,7 +2913,7 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.1 });
 
         document.querySelectorAll('.reveal').forEach(function (el) {
           revealObserver.observe(el);
